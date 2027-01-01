@@ -1,0 +1,6 @@
+# Default owners for ParliaBet® (Platform Owner + Partner / Co-Founder Khoding Technologies®)
+* @Mmata606 @khodingtech
+
+# Security & CI workflows require explicit owner review
+/.github/ @Mmata606 @khodingtech
+/SECURITY.md @Mmata606 @khodingtech

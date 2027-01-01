@@ -1,0 +1,2733 @@
+{
+  "walkForward": {
+    "generatedAt": "2026-12-30T09:55:27.794Z",
+    "datasetSource": "ESPN public API (site.api.espn.com)",
+    "datasetFetchedAt": "2026-12-30T09:52:56.709Z",
+    "totalRawMatches": 3503,
+    "totalValidMatches": 3503,
+    "rejectedMatches": 0,
+    "duplicateMatches": 0,
+    "splits": [
+      {
+        "name": "train",
+        "count": 1401,
+        "startDate": "2024-08-15",
+        "endDate": "2025-04-06",
+        "share": 0.4
+      },
+      {
+        "name": "validation",
+        "count": 700,
+        "startDate": "2025-04-06",
+        "endDate": "2025-10-18",
+        "share": 0.2
+      },
+      {
+        "name": "calibration",
+        "count": 351,
+        "startDate": "2025-10-18",
+        "endDate": "2025-12-13",
+        "share": 0.1
+      },
+      {
+        "name": "test",
+        "count": 1051,
+        "startDate": "2025-12-13",
+        "endDate": "2026-05-24",
+        "share": 0.3
+      }
+    ],
+    "temperature": 0.831,
+    "ensembleWeights": [
+      {
+        "modelId": "baseline-elo",
+        "label": "Dynamic Elo",
+        "rawValidationLogLoss": 0.9976,
+        "weight": 0.2191
+      },
+      {
+        "modelId": "ppi-dixon-coles",
+        "label": "Dixon–Coles MLE",
+        "rawValidationLogLoss": 0.9881,
+        "weight": 0.26
+      },
+      {
+        "modelId": "ppi-bayes-poisson",
+        "label": "Bayesian Gamma–Poisson",
+        "rawValidationLogLoss": 0.9878,
+        "weight": 0.2614
+      },
+      {
+        "modelId": "ppi-logistic",
+        "label": "Regularised multinomial logit",
+        "rawValidationLogLoss": 0.9882,
+        "weight": 0.2595
+      }
+    ],
+    "legacyBaselineId": "pbl-legacy",
+    "bestModelId": "ppi-ensemble",
+    "activeModelId": "ppi-ensemble",
+    "models": [
+      {
+        "modelId": "ppi-ensemble",
+        "label": "PPI adaptive ensemble (calibrated)",
+        "family": "PPI ensemble",
+        "version": "PPI 3.0-Ens (T=0.83)",
+        "metrics": {
+          "n": 1051,
+          "coverage": 1,
+          "abstained": 0,
+          "logLoss1x2": 1.0087,
+          "logLossCi95": [
+            0.9798,
+            1.0376
+          ],
+          "brier1x2": 0.6026,
+          "brierCi95": [
+            0.5825,
+            0.6227
+          ],
+          "accuracy1x2": 0.5043,
+          "accuracyCi95": [
+            0.4741,
+            0.5344
+          ],
+          "ece1x2": 0.0177,
+          "brierOver25": 0.2488,
+          "logLossOver25": 0.6907,
+          "brierBtts": 0.2459,
+          "logLossBtts": 0.6849,
+          "goalMaeHome": 0.9567,
+          "goalMaeAway": 0.842,
+          "goalRmseTotal": 1.6295,
+          "avgRuntimeMsPerMatch": 0.0855
+        },
+        "deltaVsLegacyLogLoss": -0.1558,
+        "deltaVsLegacyBrier": -0.0593,
+        "deltaVsLegacyAccuracy": 0.0048,
+        "promoted": true,
+        "promotionReason": "Beats legacy PBL on both log loss (-0.1558) and Brier (-0.0593) on unseen test data.",
+        "byLeague": [
+          {
+            "league": "eng.1",
+            "leagueName": "Premier League",
+            "n": 230,
+            "logLoss1x2": 1.0572,
+            "brier1x2": 0.6402,
+            "accuracy1x2": 0.4348,
+            "ece1x2": 0.0438
+          },
+          {
+            "league": "esp.1",
+            "leagueName": "La Liga",
+            "n": 226,
+            "logLoss1x2": 1.0087,
+            "brier1x2": 0.5985,
+            "accuracy1x2": 0.4912,
+            "ece1x2": 0.0344
+          },
+          {
+            "league": "fra.1",
+            "leagueName": "Ligue 1",
+            "n": 169,
+            "logLoss1x2": 1.0128,
+            "brier1x2": 0.6076,
+            "accuracy1x2": 0.497,
+            "ece1x2": 0.0407
+          },
+          {
+            "league": "ger.1",
+            "leagueName": "Bundesliga",
+            "n": 188,
+            "logLoss1x2": 0.9847,
+            "brier1x2": 0.583,
+            "accuracy1x2": 0.5585,
+            "ece1x2": 0.0174
+          },
+          {
+            "league": "ita.1",
+            "leagueName": "Serie A",
+            "n": 238,
+            "logLoss1x2": 0.9779,
+            "brier1x2": 0.582,
+            "accuracy1x2": 0.5462,
+            "ece1x2": 0.0221
+          }
+        ],
+        "bySeason": [
+          {
+            "season": 2025,
+            "label": "25/26",
+            "n": 1051,
+            "logLoss1x2": 1.0087,
+            "brier1x2": 0.6026,
+            "accuracy1x2": 0.5043
+          }
+        ],
+        "calibrationBins": [
+          {
+            "binLabel": "0–10%",
+            "rangeLow": 0,
+            "rangeHigh": 0.1,
+            "count": 97,
+            "meanPredicted": 0.07240626080249288,
+            "observedFrequency": 0.09278350515463918,
+            "absError": 0.0203772443521463
+          },
+          {
+            "binLabel": "10–20%",
+            "rangeLow": 0.1,
+            "rangeHigh": 0.2,
+            "count": 449,
+            "meanPredicted": 0.1607620451673987,
+            "observedFrequency": 0.1759465478841871,
+            "absError": 0.015184502716788395
+          },
+          {
+            "binLabel": "20–30%",
+            "rangeLow": 0.2,
+            "rangeHigh": 0.3,
+            "count": 1256,
+            "meanPredicted": 0.25330536151126376,
+            "observedFrequency": 0.26671974522292996,
+            "absError": 0.0134143837116662
+          },
+          {
+            "binLabel": "30–40%",
+            "rangeLow": 0.3,
+            "rangeHigh": 0.4,
+            "count": 453,
+            "meanPredicted": 0.3455252567347494,
+            "observedFrequency": 0.3333333333333333,
+            "absError": 0.01219192340141606
+          },
+          {
+            "binLabel": "40–50%",
+            "rangeLow": 0.4,
+            "rangeHigh": 0.5,
+            "count": 345,
+            "meanPredicted": 0.4437560240048367,
+            "observedFrequency": 0.43768115942028984,
+            "absError": 0.0060748645845468685
+          },
+          {
+            "binLabel": "50–60%",
+            "rangeLow": 0.5,
+            "rangeHigh": 0.6,
+            "count": 268,
+            "meanPredicted": 0.546518370846292,
+            "observedFrequency": 0.4925373134328358,
+            "absError": 0.05398105741345616
+          },
+          {
+            "binLabel": "60–70%",
+            "rangeLow": 0.6,
+            "rangeHigh": 0.7,
+            "count": 174,
+            "meanPredicted": 0.6426448872235909,
+            "observedFrequency": 0.6264367816091954,
+            "absError": 0.016208105614395563
+          },
+          {
+            "binLabel": "70–80%",
+            "rangeLow": 0.7,
+            "rangeHigh": 0.8,
+            "count": 77,
+            "meanPredicted": 0.7417683681939705,
+            "observedFrequency": 0.7272727272727273,
+            "absError": 0.014495640921243225
+          },
+          {
+            "binLabel": "80–90%",
+            "rangeLow": 0.8,
+            "rangeHigh": 0.9,
+            "count": 32,
+            "meanPredicted": 0.8373894747804206,
+            "observedFrequency": 0.90625,
+            "absError": 0.06886052521957942
+          },
+          {
+            "binLabel": "90–100%",
+            "rangeLow": 0.9,
+            "rangeHigh": 1,
+            "count": 2,
+            "meanPredicted": 0.9121847368595519,
+            "observedFrequency": 0,
+            "absError": 0.9121847368595519
+          }
+        ]
+      },
+      {
+        "modelId": "ppi-dixon-coles",
+        "label": "Dixon–Coles MLE",
+        "family": "PPI goal model",
+        "version": "PPI 3.0",
+        "metrics": {
+          "n": 1051,
+          "coverage": 1,
+          "abstained": 0,
+          "logLoss1x2": 1.0092,
+          "logLossCi95": [
+            0.981,
+            1.0374
+          ],
+          "brier1x2": 0.6024,
+          "brierCi95": [
+            0.5831,
+            0.6218
+          ],
+          "accuracy1x2": 0.5157,
+          "accuracyCi95": [
+            0.4855,
+            0.5458
+          ],
+          "ece1x2": 0.017,
+          "brierOver25": 0.2537,
+          "logLossOver25": 0.7015,
+          "brierBtts": 0.2476,
+          "logLossBtts": 0.6885,
+          "goalMaeHome": 0.9731,
+          "goalMaeAway": 0.8498,
+          "goalRmseTotal": 1.6629,
+          "avgRuntimeMsPerMatch": 0.0229
+        },
+        "deltaVsLegacyLogLoss": -0.1553,
+        "deltaVsLegacyBrier": -0.0595,
+        "deltaVsLegacyAccuracy": 0.0162,
+        "promoted": true,
+        "promotionReason": "Beats legacy PBL on both log loss (-0.1553) and Brier (-0.0595) on unseen test data.",
+        "byLeague": [
+          {
+            "league": "eng.1",
+            "leagueName": "Premier League",
+            "n": 230,
+            "logLoss1x2": 1.0546,
+            "brier1x2": 0.6376,
+            "accuracy1x2": 0.4522,
+            "ece1x2": 0.03
+          },
+          {
+            "league": "esp.1",
+            "leagueName": "La Liga",
+            "n": 226,
+            "logLoss1x2": 1.0032,
+            "brier1x2": 0.5968,
+            "accuracy1x2": 0.5221,
+            "ece1x2": 0.0266
+          },
+          {
+            "league": "fra.1",
+            "leagueName": "Ligue 1",
+            "n": 169,
+            "logLoss1x2": 1.0148,
+            "brier1x2": 0.6087,
+            "accuracy1x2": 0.497,
+            "ece1x2": 0.0461
+          },
+          {
+            "league": "ger.1",
+            "leagueName": "Bundesliga",
+            "n": 188,
+            "logLoss1x2": 0.9898,
+            "brier1x2": 0.5828,
+            "accuracy1x2": 0.5691,
+            "ece1x2": 0.0313
+          },
+          {
+            "league": "ita.1",
+            "leagueName": "Serie A",
+            "n": 238,
+            "logLoss1x2": 0.9822,
+            "brier1x2": 0.5847,
+            "accuracy1x2": 0.542,
+            "ece1x2": 0.0252
+          }
+        ],
+        "bySeason": [
+          {
+            "season": 2025,
+            "label": "25/26",
+            "n": 1051,
+            "logLoss1x2": 1.0092,
+            "brier1x2": 0.6024,
+            "accuracy1x2": 0.5157
+          }
+        ],
+        "calibrationBins": [
+          {
+            "binLabel": "0–10%",
+            "rangeLow": 0,
+            "rangeHigh": 0.1,
+            "count": 89,
+            "meanPredicted": 0.0703171734091542,
+            "observedFrequency": 0.06741573033707865,
+            "absError": 0.0029014430720755435
+          },
+          {
+            "binLabel": "10–20%",
+            "rangeLow": 0.1,
+            "rangeHigh": 0.2,
+            "count": 406,
+            "meanPredicted": 0.16116994114652203,
+            "observedFrequency": 0.18472906403940886,
+            "absError": 0.023559122892886836
+          },
+          {
+            "binLabel": "20–30%",
+            "rangeLow": 0.2,
+            "rangeHigh": 0.3,
+            "count": 1214,
+            "meanPredicted": 0.25179743535015253,
+            "observedFrequency": 0.25947281713344317,
+            "absError": 0.007675381783290636
+          },
+          {
+            "binLabel": "30–40%",
+            "rangeLow": 0.3,
+            "rangeHigh": 0.4,
+            "count": 572,
+            "meanPredicted": 0.34381238062836805,
+            "observedFrequency": 0.32342657342657344,
+            "absError": 0.020385807201794615
+          },
+          {
+            "binLabel": "40–50%",
+            "rangeLow": 0.4,
+            "rangeHigh": 0.5,
+            "count": 361,
+            "meanPredicted": 0.44571666926077536,
+            "observedFrequency": 0.4626038781163435,
+            "absError": 0.01688720885556816
+          },
+          {
+            "binLabel": "50–60%",
+            "rangeLow": 0.5,
+            "rangeHigh": 0.6,
+            "count": 261,
+            "meanPredicted": 0.545712570616386,
+            "observedFrequency": 0.5095785440613027,
+            "absError": 0.036134026555083354
+          },
+          {
+            "binLabel": "60–70%",
+            "rangeLow": 0.6,
+            "rangeHigh": 0.7,
+            "count": 157,
+            "meanPredicted": 0.6422927478716853,
+            "observedFrequency": 0.6242038216560509,
+            "absError": 0.018088926215634404
+          },
+          {
+            "binLabel": "70–80%",
+            "rangeLow": 0.7,
+            "rangeHigh": 0.8,
+            "count": 59,
+            "meanPredicted": 0.7400024757447139,
+            "observedFrequency": 0.7457627118644068,
+            "absError": 0.005760236119692896
+          },
+          {
+            "binLabel": "80–90%",
+            "rangeLow": 0.8,
+            "rangeHigh": 0.9,
+            "count": 29,
+            "meanPredicted": 0.8456271557371962,
+            "observedFrequency": 0.896551724137931,
+            "absError": 0.05092456840073489
+          },
+          {
+            "binLabel": "90–100%",
+            "rangeLow": 0.9,
+            "rangeHigh": 1,
+            "count": 5,
+            "meanPredicted": 0.9212027382793394,
+            "observedFrequency": 0.4,
+            "absError": 0.5212027382793394
+          }
+        ]
+      },
+      {
+        "modelId": "baseline-elo",
+        "label": "Dynamic Elo",
+        "family": "Rating baseline",
+        "version": "ELO 2.0",
+        "metrics": {
+          "n": 1051,
+          "coverage": 1,
+          "abstained": 0,
+          "logLoss1x2": 1.0094,
+          "logLossCi95": [
+            0.9885,
+            1.0303
+          ],
+          "brier1x2": 0.6037,
+          "brierCi95": [
+            0.5888,
+            0.6186
+          ],
+          "accuracy1x2": 0.4995,
+          "accuracyCi95": [
+            0.4694,
+            0.5297
+          ],
+          "ece1x2": 0.0223,
+          "brierOver25": 0.2499,
+          "logLossOver25": 0.6929,
+          "brierBtts": 0.2483,
+          "logLossBtts": 0.6897,
+          "goalMaeHome": 0.9839,
+          "goalMaeAway": 0.8366,
+          "goalRmseTotal": 1.636,
+          "avgRuntimeMsPerMatch": 0.0187
+        },
+        "deltaVsLegacyLogLoss": -0.1551,
+        "deltaVsLegacyBrier": -0.0582,
+        "deltaVsLegacyAccuracy": 0,
+        "promoted": true,
+        "promotionReason": "Beats legacy PBL on both log loss (-0.1551) and Brier (-0.0582) on unseen test data.",
+        "byLeague": [
+          {
+            "league": "eng.1",
+            "leagueName": "Premier League",
+            "n": 230,
+            "logLoss1x2": 1.0473,
+            "brier1x2": 0.6322,
+            "accuracy1x2": 0.4435,
+            "ece1x2": 0.0147
+          },
+          {
+            "league": "esp.1",
+            "leagueName": "La Liga",
+            "n": 226,
+            "logLoss1x2": 1.0002,
+            "brier1x2": 0.5946,
+            "accuracy1x2": 0.5088,
+            "ece1x2": 0.0359
+          },
+          {
+            "league": "fra.1",
+            "leagueName": "Ligue 1",
+            "n": 169,
+            "logLoss1x2": 1.0166,
+            "brier1x2": 0.6095,
+            "accuracy1x2": 0.5148,
+            "ece1x2": 0.0181
+          },
+          {
+            "league": "ger.1",
+            "leagueName": "Bundesliga",
+            "n": 188,
+            "logLoss1x2": 0.9908,
+            "brier1x2": 0.5909,
+            "accuracy1x2": 0.516,
+            "ece1x2": 0.0376
+          },
+          {
+            "league": "ita.1",
+            "leagueName": "Serie A",
+            "n": 238,
+            "logLoss1x2": 0.9911,
+            "brier1x2": 0.591,
+            "accuracy1x2": 0.521,
+            "ece1x2": 0.0352
+          }
+        ],
+        "bySeason": [
+          {
+            "season": 2025,
+            "label": "25/26",
+            "n": 1051,
+            "logLoss1x2": 1.0094,
+            "brier1x2": 0.6037,
+            "accuracy1x2": 0.4995
+          }
+        ],
+        "calibrationBins": [
+          {
+            "binLabel": "0–10%",
+            "rangeLow": 0,
+            "rangeHigh": 0.1,
+            "count": 20,
+            "meanPredicted": 0.08656886092645952,
+            "observedFrequency": 0.05,
+            "absError": 0.036568860926459515
+          },
+          {
+            "binLabel": "10–20%",
+            "rangeLow": 0.1,
+            "rangeHigh": 0.2,
+            "count": 260,
+            "meanPredicted": 0.16663085048888454,
+            "observedFrequency": 0.13846153846153847,
+            "absError": 0.028169312027346072
+          },
+          {
+            "binLabel": "20–30%",
+            "rangeLow": 0.2,
+            "rangeHigh": 0.3,
+            "count": 1092,
+            "meanPredicted": 0.2585683595470544,
+            "observedFrequency": 0.23443223443223443,
+            "absError": 0.024136125114819995
+          },
+          {
+            "binLabel": "30–40%",
+            "rangeLow": 0.3,
+            "rangeHigh": 0.4,
+            "count": 1069,
+            "meanPredicted": 0.3329130025133982,
+            "observedFrequency": 0.34050514499532275,
+            "absError": 0.007592142481924524
+          },
+          {
+            "binLabel": "40–50%",
+            "rangeLow": 0.4,
+            "rangeHigh": 0.5,
+            "count": 359,
+            "meanPredicted": 0.4460744517743143,
+            "observedFrequency": 0.45403899721448465,
+            "absError": 0.007964545440170334
+          },
+          {
+            "binLabel": "50–60%",
+            "rangeLow": 0.5,
+            "rangeHigh": 0.6,
+            "count": 224,
+            "meanPredicted": 0.5424993796301789,
+            "observedFrequency": 0.59375,
+            "absError": 0.05125062036982109
+          },
+          {
+            "binLabel": "60–70%",
+            "rangeLow": 0.6,
+            "rangeHigh": 0.7,
+            "count": 91,
+            "meanPredicted": 0.6390629674320946,
+            "observedFrequency": 0.7472527472527473,
+            "absError": 0.1081897798206527
+          },
+          {
+            "binLabel": "70–80%",
+            "rangeLow": 0.7,
+            "rangeHigh": 0.8,
+            "count": 37,
+            "meanPredicted": 0.7320770584884446,
+            "observedFrequency": 0.8108108108108109,
+            "absError": 0.07873375232236623
+          },
+          {
+            "binLabel": "80–90%",
+            "rangeLow": 0.8,
+            "rangeHigh": 0.9,
+            "count": 1,
+            "meanPredicted": 0.8017829176223418,
+            "observedFrequency": 0,
+            "absError": 0.8017829176223418
+          },
+          {
+            "binLabel": "90–100%",
+            "rangeLow": 0.9,
+            "rangeHigh": 1,
+            "count": 0,
+            "meanPredicted": 0.95,
+            "observedFrequency": 0,
+            "absError": 0
+          }
+        ]
+      },
+      {
+        "modelId": "ppi-logistic",
+        "label": "Regularised multinomial logit",
+        "family": "PPI statistical ML",
+        "version": "PPI 3.0-Logit",
+        "metrics": {
+          "n": 1051,
+          "coverage": 1,
+          "abstained": 0,
+          "logLoss1x2": 1.0131,
+          "logLossCi95": [
+            0.987,
+            1.0391
+          ],
+          "brier1x2": 0.6054,
+          "brierCi95": [
+            0.5873,
+            0.6235
+          ],
+          "accuracy1x2": 0.5014,
+          "accuracyCi95": [
+            0.4712,
+            0.5316
+          ],
+          "ece1x2": 0.0103,
+          "brierOver25": 0.2536,
+          "logLossOver25": 0.7014,
+          "brierBtts": 0.2476,
+          "logLossBtts": 0.6885,
+          "goalMaeHome": 0.9724,
+          "goalMaeAway": 0.8496,
+          "goalRmseTotal": 1.6621,
+          "avgRuntimeMsPerMatch": 0.019
+        },
+        "deltaVsLegacyLogLoss": -0.1514,
+        "deltaVsLegacyBrier": -0.0565,
+        "deltaVsLegacyAccuracy": 0.0019,
+        "promoted": true,
+        "promotionReason": "Beats legacy PBL on both log loss (-0.1514) and Brier (-0.0565) on unseen test data.",
+        "byLeague": [
+          {
+            "league": "eng.1",
+            "leagueName": "Premier League",
+            "n": 230,
+            "logLoss1x2": 1.0539,
+            "brier1x2": 0.6374,
+            "accuracy1x2": 0.4391,
+            "ece1x2": 0.0408
+          },
+          {
+            "league": "esp.1",
+            "leagueName": "La Liga",
+            "n": 226,
+            "logLoss1x2": 1.0185,
+            "brier1x2": 0.604,
+            "accuracy1x2": 0.4912,
+            "ece1x2": 0.0317
+          },
+          {
+            "league": "fra.1",
+            "leagueName": "Ligue 1",
+            "n": 169,
+            "logLoss1x2": 1.0134,
+            "brier1x2": 0.6066,
+            "accuracy1x2": 0.497,
+            "ece1x2": 0.0366
+          },
+          {
+            "league": "ger.1",
+            "leagueName": "Bundesliga",
+            "n": 188,
+            "logLoss1x2": 0.9878,
+            "brier1x2": 0.5861,
+            "accuracy1x2": 0.5426,
+            "ece1x2": 0.0479
+          },
+          {
+            "league": "ita.1",
+            "leagueName": "Serie A",
+            "n": 238,
+            "logLoss1x2": 0.9881,
+            "brier1x2": 0.59,
+            "accuracy1x2": 0.542,
+            "ece1x2": 0.0279
+          }
+        ],
+        "bySeason": [
+          {
+            "season": 2025,
+            "label": "25/26",
+            "n": 1051,
+            "logLoss1x2": 1.0131,
+            "brier1x2": 0.6054,
+            "accuracy1x2": 0.5014
+          }
+        ],
+        "calibrationBins": [
+          {
+            "binLabel": "0–10%",
+            "rangeLow": 0,
+            "rangeHigh": 0.1,
+            "count": 65,
+            "meanPredicted": 0.07307196435302185,
+            "observedFrequency": 0.1076923076923077,
+            "absError": 0.03462034333928585
+          },
+          {
+            "binLabel": "10–20%",
+            "rangeLow": 0.1,
+            "rangeHigh": 0.2,
+            "count": 364,
+            "meanPredicted": 0.1604680621911114,
+            "observedFrequency": 0.17582417582417584,
+            "absError": 0.015356113633064439
+          },
+          {
+            "binLabel": "20–30%",
+            "rangeLow": 0.2,
+            "rangeHigh": 0.3,
+            "count": 1379,
+            "meanPredicted": 0.2592066634477316,
+            "observedFrequency": 0.25598259608411894,
+            "absError": 0.003224067363612637
+          },
+          {
+            "binLabel": "30–40%",
+            "rangeLow": 0.3,
+            "rangeHigh": 0.4,
+            "count": 479,
+            "meanPredicted": 0.3480896333054602,
+            "observedFrequency": 0.348643006263048,
+            "absError": 0.0005533729575877833
+          },
+          {
+            "binLabel": "40–50%",
+            "rangeLow": 0.4,
+            "rangeHigh": 0.5,
+            "count": 379,
+            "meanPredicted": 0.44735626543018936,
+            "observedFrequency": 0.44327176781002636,
+            "absError": 0.004084497620162997
+          },
+          {
+            "binLabel": "50–60%",
+            "rangeLow": 0.5,
+            "rangeHigh": 0.6,
+            "count": 267,
+            "meanPredicted": 0.547804513106884,
+            "observedFrequency": 0.5205992509363296,
+            "absError": 0.027205262170554412
+          },
+          {
+            "binLabel": "60–70%",
+            "rangeLow": 0.6,
+            "rangeHigh": 0.7,
+            "count": 159,
+            "meanPredicted": 0.6404720079386454,
+            "observedFrequency": 0.660377358490566,
+            "absError": 0.019905350551920553
+          },
+          {
+            "binLabel": "70–80%",
+            "rangeLow": 0.7,
+            "rangeHigh": 0.8,
+            "count": 55,
+            "meanPredicted": 0.7449966141400085,
+            "observedFrequency": 0.8363636363636363,
+            "absError": 0.0913670222236278
+          },
+          {
+            "binLabel": "80–90%",
+            "rangeLow": 0.8,
+            "rangeHigh": 0.9,
+            "count": 6,
+            "meanPredicted": 0.8395552990378166,
+            "observedFrequency": 0.3333333333333333,
+            "absError": 0.5062219657044833
+          },
+          {
+            "binLabel": "90–100%",
+            "rangeLow": 0.9,
+            "rangeHigh": 1,
+            "count": 0,
+            "meanPredicted": 0.95,
+            "observedFrequency": 0,
+            "absError": 0
+          }
+        ]
+      },
+      {
+        "modelId": "baseline-poisson",
+        "label": "Independent Poisson",
+        "family": "Goal baseline",
+        "version": "POI 1.0",
+        "metrics": {
+          "n": 1051,
+          "coverage": 1,
+          "abstained": 0,
+          "logLoss1x2": 1.0139,
+          "logLossCi95": [
+            0.984,
+            1.0438
+          ],
+          "brier1x2": 0.6054,
+          "brierCi95": [
+            0.585,
+            0.6258
+          ],
+          "accuracy1x2": 0.5052,
+          "accuracyCi95": [
+            0.475,
+            0.5354
+          ],
+          "ece1x2": 0.0219,
+          "brierOver25": 0.2547,
+          "logLossOver25": 0.7039,
+          "brierBtts": 0.2489,
+          "logLossBtts": 0.6913,
+          "goalMaeHome": 0.9778,
+          "goalMaeAway": 0.8531,
+          "goalRmseTotal": 1.6667,
+          "avgRuntimeMsPerMatch": 0.0211
+        },
+        "deltaVsLegacyLogLoss": -0.1506,
+        "deltaVsLegacyBrier": -0.0565,
+        "deltaVsLegacyAccuracy": 0.0057,
+        "promoted": true,
+        "promotionReason": "Beats legacy PBL on both log loss (-0.1506) and Brier (-0.0565) on unseen test data.",
+        "byLeague": [
+          {
+            "league": "eng.1",
+            "leagueName": "Premier League",
+            "n": 230,
+            "logLoss1x2": 1.0608,
+            "brier1x2": 0.6419,
+            "accuracy1x2": 0.4609,
+            "ece1x2": 0.0399
+          },
+          {
+            "league": "esp.1",
+            "leagueName": "La Liga",
+            "n": 226,
+            "logLoss1x2": 1.0067,
+            "brier1x2": 0.5992,
+            "accuracy1x2": 0.5177,
+            "ece1x2": 0.0383
+          },
+          {
+            "league": "fra.1",
+            "leagueName": "Ligue 1",
+            "n": 169,
+            "logLoss1x2": 1.0214,
+            "brier1x2": 0.6133,
+            "accuracy1x2": 0.4675,
+            "ece1x2": 0.0377
+          },
+          {
+            "league": "ger.1",
+            "leagueName": "Bundesliga",
+            "n": 188,
+            "logLoss1x2": 0.9961,
+            "brier1x2": 0.5858,
+            "accuracy1x2": 0.5532,
+            "ece1x2": 0.0241
+          },
+          {
+            "league": "ita.1",
+            "leagueName": "Serie A",
+            "n": 238,
+            "logLoss1x2": 0.9842,
+            "brier1x2": 0.5859,
+            "accuracy1x2": 0.5252,
+            "ece1x2": 0.0243
+          }
+        ],
+        "bySeason": [
+          {
+            "season": 2025,
+            "label": "25/26",
+            "n": 1051,
+            "logLoss1x2": 1.0139,
+            "brier1x2": 0.6054,
+            "accuracy1x2": 0.5052
+          }
+        ],
+        "calibrationBins": [
+          {
+            "binLabel": "0–10%",
+            "rangeLow": 0,
+            "rangeHigh": 0.1,
+            "count": 103,
+            "meanPredicted": 0.06742166837601475,
+            "observedFrequency": 0.06796116504854369,
+            "absError": 0.0005394966725289357
+          },
+          {
+            "binLabel": "10–20%",
+            "rangeLow": 0.1,
+            "rangeHigh": 0.2,
+            "count": 454,
+            "meanPredicted": 0.16077904547226807,
+            "observedFrequency": 0.19162995594713655,
+            "absError": 0.030850910474868487
+          },
+          {
+            "binLabel": "20–30%",
+            "rangeLow": 0.2,
+            "rangeHigh": 0.3,
+            "count": 1172,
+            "meanPredicted": 0.24875007366553697,
+            "observedFrequency": 0.26621160409556316,
+            "absError": 0.017461530430026184
+          },
+          {
+            "binLabel": "30–40%",
+            "rangeLow": 0.3,
+            "rangeHigh": 0.4,
+            "count": 530,
+            "meanPredicted": 0.3445100228717043,
+            "observedFrequency": 0.330188679245283,
+            "absError": 0.01432134362642129
+          },
+          {
+            "binLabel": "40–50%",
+            "rangeLow": 0.4,
+            "rangeHigh": 0.5,
+            "count": 349,
+            "meanPredicted": 0.44548839377327487,
+            "observedFrequency": 0.42406876790830944,
+            "absError": 0.02141962586496543
+          },
+          {
+            "binLabel": "50–60%",
+            "rangeLow": 0.5,
+            "rangeHigh": 0.6,
+            "count": 261,
+            "meanPredicted": 0.5475282710757762,
+            "observedFrequency": 0.5057471264367817,
+            "absError": 0.041781144638994516
+          },
+          {
+            "binLabel": "60–70%",
+            "rangeLow": 0.6,
+            "rangeHigh": 0.7,
+            "count": 174,
+            "meanPredicted": 0.6438541891039832,
+            "observedFrequency": 0.6149425287356322,
+            "absError": 0.028911660368351022
+          },
+          {
+            "binLabel": "70–80%",
+            "rangeLow": 0.7,
+            "rangeHigh": 0.8,
+            "count": 66,
+            "meanPredicted": 0.7400740885015067,
+            "observedFrequency": 0.7272727272727273,
+            "absError": 0.012801361228779395
+          },
+          {
+            "binLabel": "80–90%",
+            "rangeLow": 0.8,
+            "rangeHigh": 0.9,
+            "count": 37,
+            "meanPredicted": 0.8438417622382184,
+            "observedFrequency": 0.8378378378378378,
+            "absError": 0.006003924400380556
+          },
+          {
+            "binLabel": "90–100%",
+            "rangeLow": 0.9,
+            "rangeHigh": 1,
+            "count": 7,
+            "meanPredicted": 0.9226415613129634,
+            "observedFrequency": 0.5714285714285714,
+            "absError": 0.351212989884392
+          }
+        ]
+      },
+      {
+        "modelId": "ppi-bayes-poisson",
+        "label": "Bayesian Gamma–Poisson",
+        "family": "PPI Bayesian",
+        "version": "PPI 3.0-Bayes",
+        "metrics": {
+          "n": 1051,
+          "coverage": 1,
+          "abstained": 0,
+          "logLoss1x2": 1.0182,
+          "logLossCi95": [
+            0.9934,
+            1.0431
+          ],
+          "brier1x2": 0.6092,
+          "brierCi95": [
+            0.5918,
+            0.6267
+          ],
+          "accuracy1x2": 0.4881,
+          "accuracyCi95": [
+            0.458,
+            0.5183
+          ],
+          "ece1x2": 0.0226,
+          "brierOver25": 0.2503,
+          "logLossOver25": 0.6941,
+          "brierBtts": 0.247,
+          "logLossBtts": 0.6873,
+          "goalMaeHome": 0.9512,
+          "goalMaeAway": 0.8722,
+          "goalRmseTotal": 1.6346,
+          "avgRuntimeMsPerMatch": 0.0249
+        },
+        "deltaVsLegacyLogLoss": -0.1463,
+        "deltaVsLegacyBrier": -0.0527,
+        "deltaVsLegacyAccuracy": -0.0114,
+        "promoted": true,
+        "promotionReason": "Beats legacy PBL on both log loss (-0.1463) and Brier (-0.0527) on unseen test data.",
+        "byLeague": [
+          {
+            "league": "eng.1",
+            "leagueName": "Premier League",
+            "n": 230,
+            "logLoss1x2": 1.0645,
+            "brier1x2": 0.6442,
+            "accuracy1x2": 0.3957,
+            "ece1x2": 0.0433
+          },
+          {
+            "league": "esp.1",
+            "leagueName": "La Liga",
+            "n": 226,
+            "logLoss1x2": 1.0287,
+            "brier1x2": 0.6127,
+            "accuracy1x2": 0.4779,
+            "ece1x2": 0.0395
+          },
+          {
+            "league": "fra.1",
+            "leagueName": "Ligue 1",
+            "n": 169,
+            "logLoss1x2": 1.0204,
+            "brier1x2": 0.6127,
+            "accuracy1x2": 0.5207,
+            "ece1x2": 0.0283
+          },
+          {
+            "league": "ger.1",
+            "leagueName": "Bundesliga",
+            "n": 188,
+            "logLoss1x2": 1,
+            "brier1x2": 0.595,
+            "accuracy1x2": 0.5319,
+            "ece1x2": 0.0306
+          },
+          {
+            "league": "ita.1",
+            "leagueName": "Serie A",
+            "n": 238,
+            "logLoss1x2": 0.9765,
+            "brier1x2": 0.5808,
+            "accuracy1x2": 0.5294,
+            "ece1x2": 0.0282
+          }
+        ],
+        "bySeason": [
+          {
+            "season": 2025,
+            "label": "25/26",
+            "n": 1051,
+            "logLoss1x2": 1.0182,
+            "brier1x2": 0.6092,
+            "accuracy1x2": 0.4881
+          }
+        ],
+        "calibrationBins": [
+          {
+            "binLabel": "0–10%",
+            "rangeLow": 0,
+            "rangeHigh": 0.1,
+            "count": 45,
+            "meanPredicted": 0.08057149497047682,
+            "observedFrequency": 0.1111111111111111,
+            "absError": 0.030539616140634288
+          },
+          {
+            "binLabel": "10–20%",
+            "rangeLow": 0.1,
+            "rangeHigh": 0.2,
+            "count": 311,
+            "meanPredicted": 0.1608374710170045,
+            "observedFrequency": 0.16720257234726688,
+            "absError": 0.006365101330262385
+          },
+          {
+            "binLabel": "20–30%",
+            "rangeLow": 0.2,
+            "rangeHigh": 0.3,
+            "count": 1340,
+            "meanPredicted": 0.25351850843174295,
+            "observedFrequency": 0.2656716417910448,
+            "absError": 0.012153133359301849
+          },
+          {
+            "binLabel": "30–40%",
+            "rangeLow": 0.3,
+            "rangeHigh": 0.4,
+            "count": 600,
+            "meanPredicted": 0.34429378527145893,
+            "observedFrequency": 0.325,
+            "absError": 0.01929378527145892
+          },
+          {
+            "binLabel": "40–50%",
+            "rangeLow": 0.4,
+            "rangeHigh": 0.5,
+            "count": 409,
+            "meanPredicted": 0.4478707101020473,
+            "observedFrequency": 0.3960880195599022,
+            "absError": 0.05178269054214513
+          },
+          {
+            "binLabel": "50–60%",
+            "rangeLow": 0.5,
+            "rangeHigh": 0.6,
+            "count": 276,
+            "meanPredicted": 0.5452168407979648,
+            "observedFrequency": 0.5905797101449275,
+            "absError": 0.04536286934696265
+          },
+          {
+            "binLabel": "60–70%",
+            "rangeLow": 0.6,
+            "rangeHigh": 0.7,
+            "count": 113,
+            "meanPredicted": 0.6423948984713322,
+            "observedFrequency": 0.672566371681416,
+            "absError": 0.030171473210083732
+          },
+          {
+            "binLabel": "70–80%",
+            "rangeLow": 0.7,
+            "rangeHigh": 0.8,
+            "count": 46,
+            "meanPredicted": 0.7383719316151564,
+            "observedFrequency": 0.717391304347826,
+            "absError": 0.0209806272673303
+          },
+          {
+            "binLabel": "80–90%",
+            "rangeLow": 0.8,
+            "rangeHigh": 0.9,
+            "count": 13,
+            "meanPredicted": 0.8344658388535766,
+            "observedFrequency": 0.6923076923076923,
+            "absError": 0.14215814654588432
+          },
+          {
+            "binLabel": "90–100%",
+            "rangeLow": 0.9,
+            "rangeHigh": 1,
+            "count": 0,
+            "meanPredicted": 0.95,
+            "observedFrequency": 0,
+            "absError": 0
+          }
+        ]
+      },
+      {
+        "modelId": "baseline-freq",
+        "label": "Historical frequency",
+        "family": "Baseline",
+        "version": "BASE 1.0",
+        "metrics": {
+          "n": 1051,
+          "coverage": 1,
+          "abstained": 0,
+          "logLoss1x2": 1.0815,
+          "logLossCi95": [
+            1.0674,
+            1.0956
+          ],
+          "brier1x2": 0.6545,
+          "brierCi95": [
+            0.645,
+            0.6641
+          ],
+          "accuracy1x2": 0.4215,
+          "accuracyCi95": [
+            0.392,
+            0.4516
+          ],
+          "ece1x2": 0.0056,
+          "brierOver25": 0.2463,
+          "logLossOver25": 0.6857,
+          "brierBtts": 0.2444,
+          "logLossBtts": 0.6819,
+          "goalMaeHome": 1.0238,
+          "goalMaeAway": 0.8927,
+          "goalRmseTotal": 1.6219,
+          "avgRuntimeMsPerMatch": 0.0217
+        },
+        "deltaVsLegacyLogLoss": -0.083,
+        "deltaVsLegacyBrier": -0.0074,
+        "deltaVsLegacyAccuracy": -0.078,
+        "promoted": true,
+        "promotionReason": "Beats legacy PBL on both log loss (-0.083) and Brier (-0.0074) on unseen test data.",
+        "byLeague": [
+          {
+            "league": "eng.1",
+            "leagueName": "Premier League",
+            "n": 230,
+            "logLoss1x2": 1.1045,
+            "brier1x2": 0.6697,
+            "accuracy1x2": 0.387,
+            "ece1x2": 0.0417
+          },
+          {
+            "league": "esp.1",
+            "leagueName": "La Liga",
+            "n": 226,
+            "logLoss1x2": 1.0441,
+            "brier1x2": 0.6283,
+            "accuracy1x2": 0.5,
+            "ece1x2": 0.0288
+          },
+          {
+            "league": "fra.1",
+            "leagueName": "Ligue 1",
+            "n": 169,
+            "logLoss1x2": 1.0877,
+            "brier1x2": 0.6591,
+            "accuracy1x2": 0.4201,
+            "ece1x2": 0.0347
+          },
+          {
+            "league": "ger.1",
+            "leagueName": "Bundesliga",
+            "n": 188,
+            "logLoss1x2": 1.0865,
+            "brier1x2": 0.658,
+            "accuracy1x2": 0.4202,
+            "ece1x2": 0.0215
+          },
+          {
+            "league": "ita.1",
+            "leagueName": "Serie A",
+            "n": 238,
+            "logLoss1x2": 1.0862,
+            "brier1x2": 0.6589,
+            "accuracy1x2": 0.3824,
+            "ece1x2": 0.0365
+          }
+        ],
+        "bySeason": [
+          {
+            "season": 2025,
+            "label": "25/26",
+            "n": 1051,
+            "logLoss1x2": 1.0815,
+            "brier1x2": 0.6545,
+            "accuracy1x2": 0.4215
+          }
+        ],
+        "calibrationBins": [
+          {
+            "binLabel": "0–10%",
+            "rangeLow": 0,
+            "rangeHigh": 0.1,
+            "count": 0,
+            "meanPredicted": 0.05,
+            "observedFrequency": 0,
+            "absError": 0
+          },
+          {
+            "binLabel": "10–20%",
+            "rangeLow": 0.1,
+            "rangeHigh": 0.2,
+            "count": 0,
+            "meanPredicted": 0.15000000000000002,
+            "observedFrequency": 0,
+            "absError": 0
+          },
+          {
+            "binLabel": "20–30%",
+            "rangeLow": 0.2,
+            "rangeHigh": 0.3,
+            "count": 1277,
+            "meanPredicted": 0.25806542886903067,
+            "observedFrequency": 0.2638997650743931,
+            "absError": 0.005834336205362445
+          },
+          {
+            "binLabel": "30–40%",
+            "rangeLow": 0.3,
+            "rangeHigh": 0.4,
+            "count": 1034,
+            "meanPredicted": 0.3410104269114558,
+            "observedFrequency": 0.34235976789168276,
+            "absError": 0.0013493409802269873
+          },
+          {
+            "binLabel": "40–50%",
+            "rangeLow": 0.4,
+            "rangeHigh": 0.5,
+            "count": 842,
+            "meanPredicted": 0.43805898563871903,
+            "observedFrequency": 0.42755344418052255,
+            "absError": 0.010505541458196488
+          },
+          {
+            "binLabel": "50–60%",
+            "rangeLow": 0.5,
+            "rangeHigh": 0.6,
+            "count": 0,
+            "meanPredicted": 0.55,
+            "observedFrequency": 0,
+            "absError": 0
+          },
+          {
+            "binLabel": "60–70%",
+            "rangeLow": 0.6,
+            "rangeHigh": 0.7,
+            "count": 0,
+            "meanPredicted": 0.6499999999999999,
+            "observedFrequency": 0,
+            "absError": 0
+          },
+          {
+            "binLabel": "70–80%",
+            "rangeLow": 0.7,
+            "rangeHigh": 0.8,
+            "count": 0,
+            "meanPredicted": 0.75,
+            "observedFrequency": 0,
+            "absError": 0
+          },
+          {
+            "binLabel": "80–90%",
+            "rangeLow": 0.8,
+            "rangeHigh": 0.9,
+            "count": 0,
+            "meanPredicted": 0.8500000000000001,
+            "observedFrequency": 0,
+            "absError": 0
+          },
+          {
+            "binLabel": "90–100%",
+            "rangeLow": 0.9,
+            "rangeHigh": 1,
+            "count": 0,
+            "meanPredicted": 0.95,
+            "observedFrequency": 0,
+            "absError": 0
+          }
+        ]
+      },
+      {
+        "modelId": "pbl-legacy",
+        "label": "Legacy PBL engine",
+        "family": "Current baseline",
+        "version": "PBL 2.4 (engine)",
+        "metrics": {
+          "n": 1051,
+          "coverage": 1,
+          "abstained": 0,
+          "logLoss1x2": 1.1645,
+          "logLossCi95": [
+            1.0981,
+            1.231
+          ],
+          "brier1x2": 0.6619,
+          "brierCi95": [
+            0.6283,
+            0.6955
+          ],
+          "accuracy1x2": 0.4995,
+          "accuracyCi95": [
+            0.4694,
+            0.5297
+          ],
+          "ece1x2": 0.1142,
+          "brierOver25": 0.2716,
+          "logLossOver25": 0.7668,
+          "brierBtts": 0.2592,
+          "logLossBtts": 0.7144,
+          "goalMaeHome": 1.2397,
+          "goalMaeAway": 1.0433,
+          "goalRmseTotal": 2.0789,
+          "avgRuntimeMsPerMatch": 0.0299
+        },
+        "deltaVsLegacyLogLoss": 0,
+        "deltaVsLegacyBrier": 0,
+        "deltaVsLegacyAccuracy": 0,
+        "promoted": false,
+        "promotionReason": "Reference baseline (existing lib/engine)",
+        "byLeague": [
+          {
+            "league": "eng.1",
+            "leagueName": "Premier League",
+            "n": 230,
+            "logLoss1x2": 1.1902,
+            "brier1x2": 0.7113,
+            "accuracy1x2": 0.4609,
+            "ece1x2": 0.1301
+          },
+          {
+            "league": "esp.1",
+            "leagueName": "La Liga",
+            "n": 226,
+            "logLoss1x2": 1.1839,
+            "brier1x2": 0.6626,
+            "accuracy1x2": 0.4867,
+            "ece1x2": 0.1184
+          },
+          {
+            "league": "fra.1",
+            "leagueName": "Ligue 1",
+            "n": 169,
+            "logLoss1x2": 1.1323,
+            "brier1x2": 0.6589,
+            "accuracy1x2": 0.497,
+            "ece1x2": 0.1201
+          },
+          {
+            "league": "ger.1",
+            "leagueName": "Bundesliga",
+            "n": 188,
+            "logLoss1x2": 1.166,
+            "brier1x2": 0.6313,
+            "accuracy1x2": 0.5532,
+            "ece1x2": 0.1075
+          },
+          {
+            "league": "ita.1",
+            "leagueName": "Serie A",
+            "n": 238,
+            "logLoss1x2": 1.1431,
+            "brier1x2": 0.6398,
+            "accuracy1x2": 0.5084,
+            "ece1x2": 0.1148
+          }
+        ],
+        "bySeason": [
+          {
+            "season": 2025,
+            "label": "25/26",
+            "n": 1051,
+            "logLoss1x2": 1.1645,
+            "brier1x2": 0.6619,
+            "accuracy1x2": 0.4995
+          }
+        ],
+        "calibrationBins": [
+          {
+            "binLabel": "0–10%",
+            "rangeLow": 0,
+            "rangeHigh": 0.1,
+            "count": 655,
+            "meanPredicted": 0.04381266085219198,
+            "observedFrequency": 0.1648854961832061,
+            "absError": 0.12107283533101412
+          },
+          {
+            "binLabel": "10–20%",
+            "rangeLow": 0.1,
+            "rangeHigh": 0.2,
+            "count": 543,
+            "meanPredicted": 0.15023169184587637,
+            "observedFrequency": 0.285451197053407,
+            "absError": 0.13521950520753062
+          },
+          {
+            "binLabel": "20–30%",
+            "rangeLow": 0.2,
+            "rangeHigh": 0.3,
+            "count": 699,
+            "meanPredicted": 0.2455620279734996,
+            "observedFrequency": 0.28469241773962806,
+            "absError": 0.039130389766128454
+          },
+          {
+            "binLabel": "30–40%",
+            "rangeLow": 0.3,
+            "rangeHigh": 0.4,
+            "count": 290,
+            "meanPredicted": 0.3469962057959072,
+            "observedFrequency": 0.3275862068965517,
+            "absError": 0.019409998899355463
+          },
+          {
+            "binLabel": "40–50%",
+            "rangeLow": 0.4,
+            "rangeHigh": 0.5,
+            "count": 189,
+            "meanPredicted": 0.4479649968871218,
+            "observedFrequency": 0.4074074074074074,
+            "absError": 0.04055758947971444
+          },
+          {
+            "binLabel": "50–60%",
+            "rangeLow": 0.5,
+            "rangeHigh": 0.6,
+            "count": 169,
+            "meanPredicted": 0.5472158695254913,
+            "observedFrequency": 0.4260355029585799,
+            "absError": 0.12118036656691139
+          },
+          {
+            "binLabel": "60–70%",
+            "rangeLow": 0.6,
+            "rangeHigh": 0.7,
+            "count": 136,
+            "meanPredicted": 0.6474102342272565,
+            "observedFrequency": 0.49264705882352944,
+            "absError": 0.15476317540372708
+          },
+          {
+            "binLabel": "70–80%",
+            "rangeLow": 0.7,
+            "rangeHigh": 0.8,
+            "count": 158,
+            "meanPredicted": 0.7512215707829096,
+            "observedFrequency": 0.45569620253164556,
+            "absError": 0.2955253682512641
+          },
+          {
+            "binLabel": "80–90%",
+            "rangeLow": 0.8,
+            "rangeHigh": 0.9,
+            "count": 145,
+            "meanPredicted": 0.8481094343265237,
+            "observedFrequency": 0.593103448275862,
+            "absError": 0.2550059860506617
+          },
+          {
+            "binLabel": "90–100%",
+            "rangeLow": 0.9,
+            "rangeHigh": 1,
+            "count": 169,
+            "meanPredicted": 0.9561456027088004,
+            "observedFrequency": 0.7100591715976331,
+            "absError": 0.24608643111116735
+          }
+        ]
+      }
+    ],
+    "sampleTestForecasts": [
+      {
+        "id": "ita.1-737158",
+        "kickoff": "2026-05-24T19:45Z",
+        "dateKey": "2026-05-24",
+        "league": "ita.1",
+        "season": 2025,
+        "homeTeam": "Torino",
+        "awayTeam": "Juventus",
+        "homeGoals": 2,
+        "awayGoals": 2,
+        "outcome": "draw",
+        "probs": {
+          "home": 0.1833,
+          "draw": 0.2421,
+          "away": 0.5747
+        },
+        "over25": 0.4754,
+        "bttsYes": 0.4874,
+        "lambdaHome": 0.94,
+        "lambdaAway": 1.64,
+        "logLoss": 1.4185,
+        "brier": 0.9383,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "esp.1-748515",
+        "kickoff": "2026-05-24T19:00Z",
+        "dateKey": "2026-05-24",
+        "league": "esp.1",
+        "season": 2025,
+        "homeTeam": "Villarreal",
+        "awayTeam": "Atlético Madrid",
+        "homeGoals": 5,
+        "awayGoals": 1,
+        "outcome": "home",
+        "probs": {
+          "home": 0.404,
+          "draw": 0.2546,
+          "away": 0.3414
+        },
+        "over25": 0.5513,
+        "bttsYes": 0.5794,
+        "lambdaHome": 1.53,
+        "lambdaAway": 1.36,
+        "logLoss": 0.9063,
+        "brier": 0.5366,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "ita.1-737163",
+        "kickoff": "2026-05-24T18:45Z",
+        "dateKey": "2026-05-24",
+        "league": "ita.1",
+        "season": 2025,
+        "homeTeam": "Lecce",
+        "awayTeam": "Genoa",
+        "homeGoals": 1,
+        "awayGoals": 0,
+        "outcome": "home",
+        "probs": {
+          "home": 0.2787,
+          "draw": 0.3007,
+          "away": 0.4207
+        },
+        "over25": 0.3462,
+        "bttsYes": 0.4131,
+        "lambdaHome": 0.93,
+        "lambdaAway": 1.16,
+        "logLoss": 1.2777,
+        "brier": 0.7877,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "ita.1-737162",
+        "kickoff": "2026-05-24T18:45Z",
+        "dateKey": "2026-05-24",
+        "league": "ita.1",
+        "season": 2025,
+        "homeTeam": "Cremonese",
+        "awayTeam": "Como",
+        "homeGoals": 1,
+        "awayGoals": 4,
+        "outcome": "away",
+        "probs": {
+          "home": 0.1575,
+          "draw": 0.235,
+          "away": 0.6075
+        },
+        "over25": 0.453,
+        "bttsYes": 0.4439,
+        "lambdaHome": 0.82,
+        "lambdaAway": 1.67,
+        "logLoss": 0.4985,
+        "brier": 0.2341,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "ita.1-737160",
+        "kickoff": "2026-05-24T18:45Z",
+        "dateKey": "2026-05-24",
+        "league": "ita.1",
+        "season": 2025,
+        "homeTeam": "Hellas Verona",
+        "awayTeam": "AS Roma",
+        "homeGoals": 0,
+        "awayGoals": 2,
+        "outcome": "away",
+        "probs": {
+          "home": 0.0957,
+          "draw": 0.1896,
+          "away": 0.7147
+        },
+        "over25": 0.4564,
+        "bttsYes": 0.4097,
+        "lambdaHome": 0.69,
+        "lambdaAway": 1.81,
+        "logLoss": 0.336,
+        "brier": 0.1265,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "ita.1-737157",
+        "kickoff": "2026-05-24T18:45Z",
+        "dateKey": "2026-05-24",
+        "league": "ita.1",
+        "season": 2025,
+        "homeTeam": "AC Milan",
+        "awayTeam": "Cagliari",
+        "homeGoals": 1,
+        "awayGoals": 2,
+        "outcome": "away",
+        "probs": {
+          "home": 0.6093,
+          "draw": 0.2303,
+          "away": 0.1604
+        },
+        "over25": 0.4454,
+        "bttsYes": 0.4615,
+        "lambdaHome": 1.61,
+        "lambdaAway": 0.85,
+        "logLoss": 1.8304,
+        "brier": 1.1293,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "ita.1-737156",
+        "kickoff": "2026-05-24T16:00Z",
+        "dateKey": "2026-05-24",
+        "league": "ita.1",
+        "season": 2025,
+        "homeTeam": "Napoli",
+        "awayTeam": "Udinese",
+        "homeGoals": 1,
+        "awayGoals": 0,
+        "outcome": "home",
+        "probs": {
+          "home": 0.5828,
+          "draw": 0.2374,
+          "away": 0.1799
+        },
+        "over25": 0.4523,
+        "bttsYes": 0.4782,
+        "lambdaHome": 1.57,
+        "lambdaAway": 0.92,
+        "logLoss": 0.54,
+        "brier": 0.2628,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740975",
+        "kickoff": "2026-05-24T15:00Z",
+        "dateKey": "2026-05-24",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "Liverpool",
+        "awayTeam": "Brentford",
+        "homeGoals": 1,
+        "awayGoals": 1,
+        "outcome": "draw",
+        "probs": {
+          "home": 0.5214,
+          "draw": 0.2399,
+          "away": 0.2387
+        },
+        "over25": 0.6031,
+        "bttsYes": 0.6121,
+        "lambdaHome": 1.84,
+        "lambdaAway": 1.3,
+        "logLoss": 1.4276,
+        "brier": 0.9066,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740974",
+        "kickoff": "2026-05-24T15:00Z",
+        "dateKey": "2026-05-24",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "Tottenham Hotspur",
+        "awayTeam": "Everton",
+        "homeGoals": 1,
+        "awayGoals": 0,
+        "outcome": "home",
+        "probs": {
+          "home": 0.3304,
+          "draw": 0.2786,
+          "away": 0.391
+        },
+        "over25": 0.5216,
+        "bttsYes": 0.5642,
+        "lambdaHome": 1.34,
+        "lambdaAway": 1.43,
+        "logLoss": 1.1073,
+        "brier": 0.6788,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740973",
+        "kickoff": "2026-05-24T15:00Z",
+        "dateKey": "2026-05-24",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "Sunderland",
+        "awayTeam": "Chelsea",
+        "homeGoals": 2,
+        "awayGoals": 1,
+        "outcome": "home",
+        "probs": {
+          "home": 0.3529,
+          "draw": 0.2822,
+          "away": 0.3649
+        },
+        "over25": 0.4695,
+        "bttsYes": 0.5225,
+        "lambdaHome": 1.28,
+        "lambdaAway": 1.27,
+        "logLoss": 1.0416,
+        "brier": 0.6315,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740972",
+        "kickoff": "2026-05-24T15:00Z",
+        "dateKey": "2026-05-24",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "Nottingham Forest",
+        "awayTeam": "AFC Bournemouth",
+        "homeGoals": 1,
+        "awayGoals": 1,
+        "outcome": "draw",
+        "probs": {
+          "home": 0.3718,
+          "draw": 0.2683,
+          "away": 0.3599
+        },
+        "over25": 0.5225,
+        "bttsYes": 0.5646,
+        "lambdaHome": 1.44,
+        "lambdaAway": 1.33,
+        "logLoss": 1.3156,
+        "brier": 0.8031,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740971",
+        "kickoff": "2026-05-24T15:00Z",
+        "dateKey": "2026-05-24",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "West Ham United",
+        "awayTeam": "Leeds United",
+        "homeGoals": 3,
+        "awayGoals": 0,
+        "outcome": "home",
+        "probs": {
+          "home": 0.3031,
+          "draw": 0.2685,
+          "away": 0.4284
+        },
+        "over25": 0.5098,
+        "bttsYes": 0.5529,
+        "lambdaHome": 1.27,
+        "lambdaAway": 1.45,
+        "logLoss": 1.1937,
+        "brier": 0.7413,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740970",
+        "kickoff": "2026-05-24T15:00Z",
+        "dateKey": "2026-05-24",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "Manchester City",
+        "awayTeam": "Aston Villa",
+        "homeGoals": 1,
+        "awayGoals": 2,
+        "outcome": "away",
+        "probs": {
+          "home": 0.6546,
+          "draw": 0.2025,
+          "away": 0.1429
+        },
+        "over25": 0.5991,
+        "bttsYes": 0.5521,
+        "lambdaHome": 2.13,
+        "lambdaAway": 0.98,
+        "logLoss": 1.9453,
+        "brier": 1.204,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740969",
+        "kickoff": "2026-05-24T15:00Z",
+        "dateKey": "2026-05-24",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "Fulham",
+        "awayTeam": "Newcastle United",
+        "homeGoals": 2,
+        "awayGoals": 0,
+        "outcome": "home",
+        "probs": {
+          "home": 0.3465,
+          "draw": 0.2742,
+          "away": 0.3793
+        },
+        "over25": 0.5119,
+        "bttsYes": 0.5561,
+        "lambdaHome": 1.33,
+        "lambdaAway": 1.39,
+        "logLoss": 1.0599,
+        "brier": 0.6461,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740968",
+        "kickoff": "2026-05-24T15:00Z",
+        "dateKey": "2026-05-24",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "Crystal Palace",
+        "awayTeam": "Arsenal",
+        "homeGoals": 1,
+        "awayGoals": 2,
+        "outcome": "away",
+        "probs": {
+          "home": 0.1507,
+          "draw": 0.2353,
+          "away": 0.6141
+        },
+        "over25": 0.4422,
+        "bttsYes": 0.4507,
+        "lambdaHome": 0.84,
+        "lambdaAway": 1.61,
+        "logLoss": 0.4877,
+        "brier": 0.227,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740967",
+        "kickoff": "2026-05-24T15:00Z",
+        "dateKey": "2026-05-24",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "Burnley",
+        "awayTeam": "Wolverhampton Wanderers",
+        "homeGoals": 1,
+        "awayGoals": 1,
+        "outcome": "draw",
+        "probs": {
+          "home": 0.4277,
+          "draw": 0.2732,
+          "away": 0.2991
+        },
+        "over25": 0.4893,
+        "bttsYes": 0.534,
+        "lambdaHome": 1.45,
+        "lambdaAway": 1.18,
+        "logLoss": 1.2974,
+        "brier": 0.8005,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740966",
+        "kickoff": "2026-05-24T15:00Z",
+        "dateKey": "2026-05-24",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "Brighton & Hove Albion",
+        "awayTeam": "Manchester United",
+        "homeGoals": 0,
+        "awayGoals": 3,
+        "outcome": "away",
+        "probs": {
+          "home": 0.4036,
+          "draw": 0.2677,
+          "away": 0.3288
+        },
+        "over25": 0.5392,
+        "bttsYes": 0.577,
+        "lambdaHome": 1.51,
+        "lambdaAway": 1.33,
+        "logLoss": 1.1124,
+        "brier": 0.6851,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "ita.1-737155",
+        "kickoff": "2026-05-24T13:00Z",
+        "dateKey": "2026-05-24",
+        "league": "ita.1",
+        "season": 2025,
+        "homeTeam": "Parma",
+        "awayTeam": "Sassuolo",
+        "homeGoals": 1,
+        "awayGoals": 0,
+        "outcome": "home",
+        "probs": {
+          "home": 0.2977,
+          "draw": 0.2884,
+          "away": 0.4139
+        },
+        "over25": 0.4003,
+        "bttsYes": 0.4614,
+        "lambdaHome": 1.05,
+        "lambdaAway": 1.24,
+        "logLoss": 1.2117,
+        "brier": 0.7478,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "esp.1-748523",
+        "kickoff": "2026-05-23T19:00Z",
+        "dateKey": "2026-05-23",
+        "league": "esp.1",
+        "season": 2025,
+        "homeTeam": "Alavés",
+        "awayTeam": "Rayo Vallecano",
+        "homeGoals": 1,
+        "awayGoals": 2,
+        "outcome": "away",
+        "probs": {
+          "home": 0.3687,
+          "draw": 0.2903,
+          "away": 0.3409
+        },
+        "over25": 0.3808,
+        "bttsYes": 0.4465,
+        "lambdaHome": 1.17,
+        "lambdaAway": 1.04,
+        "logLoss": 1.0761,
+        "brier": 0.6547,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "esp.1-748522",
+        "kickoff": "2026-05-23T19:00Z",
+        "dateKey": "2026-05-23",
+        "league": "esp.1",
+        "season": 2025,
+        "homeTeam": "Real Betis",
+        "awayTeam": "Levante",
+        "homeGoals": 2,
+        "awayGoals": 1,
+        "outcome": "home",
+        "probs": {
+          "home": 0.554,
+          "draw": 0.2299,
+          "away": 0.2161
+        },
+        "over25": 0.5559,
+        "bttsYes": 0.5599,
+        "lambdaHome": 1.8,
+        "lambdaAway": 1.11,
+        "logLoss": 0.5906,
+        "brier": 0.2984,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "esp.1-748521",
+        "kickoff": "2026-05-23T19:00Z",
+        "dateKey": "2026-05-23",
+        "league": "esp.1",
+        "season": 2025,
+        "homeTeam": "Mallorca",
+        "awayTeam": "Real Oviedo",
+        "homeGoals": 3,
+        "awayGoals": 0,
+        "outcome": "home",
+        "probs": {
+          "home": 0.5186,
+          "draw": 0.2625,
+          "away": 0.2189
+        },
+        "over25": 0.4055,
+        "bttsYes": 0.445,
+        "lambdaHome": 1.43,
+        "lambdaAway": 0.88,
+        "logLoss": 0.6566,
+        "brier": 0.3486,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "esp.1-748520",
+        "kickoff": "2026-05-23T19:00Z",
+        "dateKey": "2026-05-23",
+        "league": "esp.1",
+        "season": 2025,
+        "homeTeam": "Girona",
+        "awayTeam": "Elche",
+        "homeGoals": 1,
+        "awayGoals": 1,
+        "outcome": "draw",
+        "probs": {
+          "home": 0.3935,
+          "draw": 0.2683,
+          "away": 0.3382
+        },
+        "over25": 0.4691,
+        "bttsYes": 0.5158,
+        "lambdaHome": 1.37,
+        "lambdaAway": 1.18,
+        "logLoss": 1.3157,
+        "brier": 0.8047,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "esp.1-748519",
+        "kickoff": "2026-05-23T19:00Z",
+        "dateKey": "2026-05-23",
+        "league": "esp.1",
+        "season": 2025,
+        "homeTeam": "Valencia",
+        "awayTeam": "Barcelona",
+        "homeGoals": 3,
+        "awayGoals": 1,
+        "outcome": "home",
+        "probs": {
+          "home": 0.1293,
+          "draw": 0.1815,
+          "away": 0.6892
+        },
+        "over25": 0.5721,
+        "bttsYes": 0.5406,
+        "lambdaHome": 1.01,
+        "lambdaAway": 2,
+        "logLoss": 2.0454,
+        "brier": 1.266,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "esp.1-748518",
+        "kickoff": "2026-05-23T19:00Z",
+        "dateKey": "2026-05-23",
+        "league": "esp.1",
+        "season": 2025,
+        "homeTeam": "Getafe",
+        "awayTeam": "Osasuna",
+        "homeGoals": 1,
+        "awayGoals": 0,
+        "outcome": "home",
+        "probs": {
+          "home": 0.4111,
+          "draw": 0.3092,
+          "away": 0.2797
+        },
+        "over25": 0.3128,
+        "bttsYes": 0.3829,
+        "lambdaHome": 1.11,
+        "lambdaAway": 0.86,
+        "logLoss": 0.8889,
+        "brier": 0.5207,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "esp.1-748517",
+        "kickoff": "2026-05-23T19:00Z",
+        "dateKey": "2026-05-23",
+        "league": "esp.1",
+        "season": 2025,
+        "homeTeam": "Celta Vigo",
+        "awayTeam": "Sevilla",
+        "homeGoals": 1,
+        "awayGoals": 0,
+        "outcome": "home",
+        "probs": {
+          "home": 0.5391,
+          "draw": 0.2308,
+          "away": 0.2301
+        },
+        "over25": 0.5483,
+        "bttsYes": 0.5536,
+        "lambdaHome": 1.76,
+        "lambdaAway": 1.12,
+        "logLoss": 0.6178,
+        "brier": 0.3186,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "esp.1-748516",
+        "kickoff": "2026-05-23T19:00Z",
+        "dateKey": "2026-05-23",
+        "league": "esp.1",
+        "season": 2025,
+        "homeTeam": "Espanyol",
+        "awayTeam": "Real Sociedad",
+        "homeGoals": 1,
+        "awayGoals": 1,
+        "outcome": "draw",
+        "probs": {
+          "home": 0.4015,
+          "draw": 0.2659,
+          "away": 0.3325
+        },
+        "over25": 0.5207,
+        "bttsYes": 0.5581,
+        "lambdaHome": 1.47,
+        "lambdaAway": 1.3,
+        "logLoss": 1.3246,
+        "brier": 0.8107,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "esp.1-748514",
+        "kickoff": "2026-05-23T19:00Z",
+        "dateKey": "2026-05-23",
+        "league": "esp.1",
+        "season": 2025,
+        "homeTeam": "Real Madrid",
+        "awayTeam": "Athletic Club",
+        "homeGoals": 4,
+        "awayGoals": 2,
+        "outcome": "home",
+        "probs": {
+          "home": 0.693,
+          "draw": 0.1879,
+          "away": 0.1191
+        },
+        "over25": 0.5189,
+        "bttsYes": 0.4715,
+        "lambdaHome": 1.95,
+        "lambdaAway": 0.8,
+        "logLoss": 0.3667,
+        "brier": 0.1437,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "ita.1-737159",
+        "kickoff": "2026-05-23T18:45Z",
+        "dateKey": "2026-05-23",
+        "league": "ita.1",
+        "season": 2025,
+        "homeTeam": "Lazio",
+        "awayTeam": "Pisa",
+        "homeGoals": 2,
+        "awayGoals": 1,
+        "outcome": "home",
+        "probs": {
+          "home": 0.6936,
+          "draw": 0.1914,
+          "away": 0.115
+        },
+        "over25": 0.5012,
+        "bttsYes": 0.4601,
+        "lambdaHome": 1.9,
+        "lambdaAway": 0.78,
+        "logLoss": 0.3659,
+        "brier": 0.1438,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "ita.1-737154",
+        "kickoff": "2026-05-23T16:00Z",
+        "dateKey": "2026-05-23",
+        "league": "ita.1",
+        "season": 2025,
+        "homeTeam": "Bologna",
+        "awayTeam": "Internazionale",
+        "homeGoals": 3,
+        "awayGoals": 3,
+        "outcome": "draw",
+        "probs": {
+          "home": 0.1513,
+          "draw": 0.2096,
+          "away": 0.6391
+        },
+        "over25": 0.5474,
+        "bttsYes": 0.5199,
+        "lambdaHome": 0.96,
+        "lambdaAway": 1.92,
+        "logLoss": 1.5627,
+        "brier": 1.0561,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "ita.1-737161",
+        "kickoff": "2026-05-22T18:45Z",
+        "dateKey": "2026-05-22",
+        "league": "ita.1",
+        "season": 2025,
+        "homeTeam": "Fiorentina",
+        "awayTeam": "Atalanta",
+        "homeGoals": 1,
+        "awayGoals": 1,
+        "outcome": "draw",
+        "probs": {
+          "home": 0.2716,
+          "draw": 0.2749,
+          "away": 0.4535
+        },
+        "over25": 0.4211,
+        "bttsYes": 0.4734,
+        "lambdaHome": 1.04,
+        "lambdaAway": 1.33,
+        "logLoss": 1.2913,
+        "brier": 0.8052,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740960",
+        "kickoff": "2026-05-19T19:15Z",
+        "dateKey": "2026-05-19",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "Chelsea",
+        "awayTeam": "Tottenham Hotspur",
+        "homeGoals": 2,
+        "awayGoals": 1,
+        "outcome": "home",
+        "probs": {
+          "home": 0.5136,
+          "draw": 0.2425,
+          "away": 0.2439
+        },
+        "over25": 0.5584,
+        "bttsYes": 0.5744,
+        "lambdaHome": 1.73,
+        "lambdaAway": 1.19,
+        "logLoss": 0.6662,
+        "brier": 0.3548,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740958",
+        "kickoff": "2026-05-19T18:30Z",
+        "dateKey": "2026-05-19",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "AFC Bournemouth",
+        "awayTeam": "Manchester City",
+        "homeGoals": 1,
+        "awayGoals": 1,
+        "outcome": "draw",
+        "probs": {
+          "home": 0.2541,
+          "draw": 0.2512,
+          "away": 0.4947
+        },
+        "over25": 0.5357,
+        "bttsYes": 0.5645,
+        "lambdaHome": 1.22,
+        "lambdaAway": 1.61,
+        "logLoss": 1.3815,
+        "brier": 0.87,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "eng.1-740956",
+        "kickoff": "2026-05-18T19:00Z",
+        "dateKey": "2026-05-18",
+        "league": "eng.1",
+        "season": 2025,
+        "homeTeam": "Arsenal",
+        "awayTeam": "Burnley",
+        "homeGoals": 1,
+        "awayGoals": 0,
+        "outcome": "home",
+        "probs": {
+          "home": 0.8408,
+          "draw": 0.1136,
+          "away": 0.0456
+        },
+        "over25": 0.6781,
+        "bttsYes": 0.4699,
+        "lambdaHome": 2.83,
+        "lambdaAway": 0.7,
+        "logLoss": 0.1734,
+        "brier": 0.0403,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "esp.1-748508",
+        "kickoff": "2026-05-17T19:15Z",
+        "dateKey": "2026-05-17",
+        "league": "esp.1",
+        "season": 2025,
+        "homeTeam": "Barcelona",
+        "awayTeam": "Real Betis",
+        "homeGoals": 3,
+        "awayGoals": 1,
+        "outcome": "home",
+        "probs": {
+          "home": 0.7225,
+          "draw": 0.1676,
+          "away": 0.1099
+        },
+        "over25": 0.6204,
+        "bttsYes": 0.55,
+        "lambdaHome": 2.26,
+        "lambdaAway": 0.95,
+        "logLoss": 0.325,
+        "brier": 0.1172,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "fra.1-746717",
+        "kickoff": "2026-05-17T19:00Z",
+        "dateKey": "2026-05-17",
+        "league": "fra.1",
+        "season": 2025,
+        "homeTeam": "Marseille",
+        "awayTeam": "Stade Rennais",
+        "homeGoals": 3,
+        "awayGoals": 1,
+        "outcome": "home",
+        "probs": {
+          "home": 0.4399,
+          "draw": 0.2427,
+          "away": 0.3174
+        },
+        "over25": 0.6468,
+        "bttsYes": 0.6556,
+        "lambdaHome": 1.79,
+        "lambdaAway": 1.58,
+        "logLoss": 0.8212,
+        "brier": 0.4734,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "fra.1-746716",
+        "kickoff": "2026-05-17T19:00Z",
+        "dateKey": "2026-05-17",
+        "league": "fra.1",
+        "season": 2025,
+        "homeTeam": "Strasbourg",
+        "awayTeam": "AS Monaco",
+        "homeGoals": 5,
+        "awayGoals": 4,
+        "outcome": "home",
+        "probs": {
+          "home": 0.4172,
+          "draw": 0.2626,
+          "away": 0.3202
+        },
+        "over25": 0.5679,
+        "bttsYes": 0.5965,
+        "lambdaHome": 1.59,
+        "lambdaAway": 1.37,
+        "logLoss": 0.8742,
+        "brier": 0.5111,
+        "correct": true,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "fra.1-746715",
+        "kickoff": "2026-05-17T19:00Z",
+        "dateKey": "2026-05-17",
+        "league": "fra.1",
+        "season": 2025,
+        "homeTeam": "Nice",
+        "awayTeam": "Metz",
+        "homeGoals": 0,
+        "awayGoals": 0,
+        "outcome": "draw",
+        "probs": {
+          "home": 0.6399,
+          "draw": 0.2024,
+          "away": 0.1577
+        },
+        "over25": 0.6135,
+        "bttsYes": 0.5829,
+        "lambdaHome": 2.09,
+        "lambdaAway": 1.09,
+        "logLoss": 1.5974,
+        "brier": 1.0704,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "fra.1-746713",
+        "kickoff": "2026-05-17T19:00Z",
+        "dateKey": "2026-05-17",
+        "league": "fra.1",
+        "season": 2025,
+        "homeTeam": "Paris FC",
+        "awayTeam": "Paris Saint-Germain",
+        "homeGoals": 2,
+        "awayGoals": 1,
+        "outcome": "home",
+        "probs": {
+          "home": 0.1595,
+          "draw": 0.2042,
+          "away": 0.6363
+        },
+        "over25": 0.5678,
+        "bttsYes": 0.5521,
+        "lambdaHome": 1.07,
+        "lambdaAway": 1.92,
+        "logLoss": 1.8358,
+        "brier": 1.153,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "fra.1-746712",
+        "kickoff": "2026-05-17T19:00Z",
+        "dateKey": "2026-05-17",
+        "league": "fra.1",
+        "season": 2025,
+        "homeTeam": "Lyon",
+        "awayTeam": "Lens",
+        "homeGoals": 0,
+        "awayGoals": 4,
+        "outcome": "away",
+        "probs": {
+          "home": 0.4255,
+          "draw": 0.263,
+          "away": 0.3115
+        },
+        "over25": 0.5309,
+        "bttsYes": 0.5675,
+        "lambdaHome": 1.52,
+        "lambdaAway": 1.29,
+        "logLoss": 1.1663,
+        "brier": 0.7242,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      },
+      {
+        "id": "fra.1-746711",
+        "kickoff": "2026-05-17T19:00Z",
+        "dateKey": "2026-05-17",
+        "league": "fra.1",
+        "season": 2025,
+        "homeTeam": "Lorient",
+        "awayTeam": "Le Havre AC",
+        "homeGoals": 0,
+        "awayGoals": 2,
+        "outcome": "away",
+        "probs": {
+          "home": 0.5854,
+          "draw": 0.2313,
+          "away": 0.1833
+        },
+        "over25": 0.5051,
+        "bttsYes": 0.5116,
+        "lambdaHome": 1.73,
+        "lambdaAway": 0.97,
+        "logLoss": 1.6966,
+        "brier": 1.0632,
+        "correct": false,
+        "modelId": "ppi-ensemble"
+      }
+    ],
+    "driftCheck": {
+      "status": "stable",
+      "recentWindowN": 150,
+      "recentLogLoss": 1.0394,
+      "referenceLogLoss": 1.0087,
+      "ratio": 1.03,
+      "note": "Recent out-of-sample log loss remains within 5% of the test-set reference."
+    },
+    "totalRuntimeMs": 903.2,
+    "notes": [
+      "Strictly chronological walk-forward replay with Africa/Johannesburg same-day leakage guard.",
+      "Ensemble weights are fit on the validation split only; temperature scaling is fit on the calibration split only.",
+      "Test metrics reflect strictly unseen future matches (final 30% of timeline).",
+      "Shot-based xG and timestamped closing market odds are NOT present in the free ESPN public feed and are not fabricated."
+    ]
+  },
+  "saltQualification": {
+    "evaluatedAt": "2026-12-30T09:52:28.000Z",
+    "repository": "https://github.com/khodingtech/SALT",
+    "releaseTag": "v2.0.0",
+    "wheelFilename": "khoding_salt_runtime-2.0.0-py3-none-any.whl",
+    "wheelSha256": "b94266ebfbb5f9e1b72fea85777a859c6fbd2e8f90287854f2e08b15d70f0a25",
+    "licenseField": "Unspecified (GitHub API license: null) — no source vendored",
+    "pythonVersionTested": "Python 3.11.2 (Linux container)",
+    "hardwareProfile": "Linux x64 container; compatibility reviewed against Windows 11 / Intel i5 / 8GB RAM",
+    "datasetSize": {
+      "cleanRows": 2000,
+      "duplicateRows": 50,
+      "invalidRows": 10,
+      "totalInputRows": 2060
+    },
+    "saltMeasurements": {
+      "importMs": 76.06,
+      "importThroughputRowsPerSec": 27083,
+      "inserted": 2000,
+      "duplicatesDetected": 50,
+      "rejectedInvalid": 10,
+      "reimportIdempotentDuplicates": 200,
+      "reimportMs": 6.75,
+      "summarizeColdMs": 12.57,
+      "summarizeCachedMs": 0.97,
+      "cachePutGetMs": 1.58,
+      "engineCsvScanMs": 186.62,
+      "bridgeStartupMs": 145.99,
+      "peakRssMb": 36.32
+    },
+    "nativeNodeMeasurements": {
+      "importMs": 1.287,
+      "importThroughputRowsPerSec": 1600740,
+      "inserted": 2000,
+      "duplicatesDetected": 50,
+      "rejectedInvalid": 10,
+      "summarizeMs": 0.452,
+      "cachePutGetMs": 0.0403,
+      "rssMb": 49.98,
+      "heapUsedMb": 4.76
+    },
+    "deploymentCompatibility": {
+      "windows11I5_8gbRam": "Compatible (36.3 MB peak RSS, pure Python 3.10+ stdlib + SQLite, zero GPU required)",
+      "vercelServerless": "Incompatible for live request path (spawns Python subprocess ~146 ms per call; ephemeral disk breaks SQLite durability)",
+      "founderPcRequired": false
+    },
+    "overallVerdict": "conditional-offline-adapter",
+    "summary": "SALT v2.0.0 is verified and qualified strictly as an optional offline/local batch adapter for durable CSV/SQLite ingestion and checkpointed workflows. For live web serving and in-memory backtesting, native TypeScript is 59× faster and avoids subprocess overhead and license ambiguity. No SALT source code is vendored; ParliaBet runs 100% standalone.",
+    "modules": [
+      {
+        "module": "SALT Data",
+        "documented": true,
+        "implementedInV2": true,
+        "applicableToParliaBet": "offline-batch",
+        "verdict": "conditional-adapter",
+        "rationale": "Insert-only keyed CSV/record import with schema validation and duplicate/invalid tracking verified (2,000 inserted, 50 duplicates, 10 rejected). Useful for resumable offline historical dumps."
+      },
+      {
+        "module": "SALT Pipeline",
+        "documented": true,
+        "implementedInV2": true,
+        "applicableToParliaBet": "offline-batch",
+        "verdict": "conditional-adapter",
+        "rationale": "Sequential declarative steps suitable for local batch normalization, though TypeScript scripts handle current 3,503-match volume in <250 ms."
+      },
+      {
+        "module": "SALT Compute",
+        "documented": true,
+        "implementedInV2": true,
+        "applicableToParliaBet": "offline-batch",
+        "verdict": "conditional-adapter",
+        "rationale": "Grouped summaries with dataset-revision caching gave 13× warm speedup (12.57 ms → 0.97 ms). Does not implement Poisson, Dixon–Coles, or MLE."
+      },
+      {
+        "module": "SALT Cache",
+        "documented": true,
+        "implementedInV2": true,
+        "applicableToParliaBet": "offline-batch",
+        "verdict": "conditional-adapter",
+        "rationale": "Durable SQLite cache (1.58 ms put+get, 128-entry / 2 MiB caps) works locally; unnecessary in serverless where in-memory/Next.js caching is native."
+      },
+      {
+        "module": "SALT Store",
+        "documented": true,
+        "implementedInV2": true,
+        "applicableToParliaBet": "offline-batch",
+        "verdict": "defer",
+        "rationale": "Versioned SQLite snapshots & event outbox add durability for long-running local workers, but Vercel/cloud deployments have ephemeral filesystems."
+      },
+      {
+        "module": "SALT Bridge",
+        "documented": true,
+        "implementedInV2": true,
+        "applicableToParliaBet": "limited",
+        "verdict": "conditional-adapter",
+        "rationale": "Official integrations/node/salt.mjs exists, spawning Python per call (~146 ms startup overhead, 256 KiB payload cap). Suitable only for offline CLI scripts, never SSR requests."
+      },
+      {
+        "module": "SALT Connect",
+        "documented": true,
+        "implementedInV2": true,
+        "applicableToParliaBet": "not-applicable",
+        "verdict": "reject",
+        "rationale": "Designed for passing events between co-located desktop products; ParliaBet pulls directly from ESPN HTTPS API."
+      },
+      {
+        "module": "SALT Monitor",
+        "documented": true,
+        "implementedInV2": true,
+        "applicableToParliaBet": "not-applicable",
+        "verdict": "reject",
+        "rationale": "Monitors local desktop Studio workers; redundant with web deployment health checks."
+      },
+      {
+        "module": "SALT Automate",
+        "documented": true,
+        "implementedInV2": true,
+        "applicableToParliaBet": "limited",
+        "verdict": "defer",
+        "rationale": "Local timer/file-watch scheduler requires the founder PC to stay awake; violates the public-web independence constraint."
+      },
+      {
+        "module": "SALT Intelligence",
+        "documented": true,
+        "implementedInV2": true,
+        "applicableToParliaBet": "not-applicable",
+        "verdict": "reject",
+        "rationale": "Contains a 48-topic documentation guide (Ask SALT), lexical search, and business-sales English grammar. Explicitly states: \"There is no date filtering or forecasting.\""
+      }
+    ]
+  }
+}

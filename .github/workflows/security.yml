@@ -1,0 +1,39 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene:
+    name: Zero-Key & Secret Hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify no removed paid API keys or secret files exist
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -E '^\.env(\..+)?$' | grep -v '^\.env\.example$'; then
+            echo "ERROR: Tracked .env file detected."
+            exit 1
+          fi
+          if git grep -nIE 'API_FOOTBALL_KEY|FOOTBALL_DATA_KEY|API_FOOTBALL_PLAN|ODDS_API_KEY|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY' -- ':!.github/workflows/security.yml' ':!SECURITY.md' ':!CHANGELOG.md'; then
+            echo "ERROR: Disallowed paid API key reference or private key material found."
+            exit 1
+          fi
+          echo "Zero-key and secret hygiene check passed."

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 130" role="img" aria-label="ParliaBet">
+  <g transform="translate(12 25)" fill="#B9FF32">
+    <path fill-rule="evenodd" d="M16 0 H58 L76 18 L65 40 H38 L29 80 H0 Z M35 17 L29 32 H53 L60 22 L55 17 Z"/>
+    <path d="M78 0 H99 L115 17 L105 37 L115 51 L99 80 H38 L45 61 H85 L93 49 H50 L57 31 H85 L92 19 H72 Z"/>
+  </g>
+  <text x="141" y="83" font-family="Arial, sans-serif" font-size="53" font-weight="900" font-style="italic" letter-spacing="-2" fill="#FFFFFF">Parlia<tspan fill="#B9FF32">Bet</tspan></text>
+</svg>
